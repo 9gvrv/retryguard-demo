@@ -1,0 +1,14 @@
+version: 1
+environment:
+  packages: [python-3.13]
+checks:
+  retryguard:
+    # Reserve this path for the scanner. Build output is excluded from scans.
+    inputs:
+      - path: build/retryguard
+        git:
+          repo: https://github.com/9gvrv/retryguard
+          ref: 5f2f1fe0bf1b4ab968a1c32c848c3643c7a9c110
+    vars:
+      PYTHONPATH: build/retryguard/src
+    cmd: [python3, -B, -P, -S, -m, retryguard, scan, .]
